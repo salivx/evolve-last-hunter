@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVOLVE: The Last Hunter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="stage"></div>
+<div id="hurt"></div>
+<div id="hud" class="hide">
+  <div id="tl">
+    <div class="portrait"><svg viewBox="0 0 80 90"><path d="M40 14c-15 0-24 12-24 26 0 6 2 10 2 10l-6 26h56l-6-26s2-4 2-10c0-14-9-26-24-26z" fill="#151030"/><path d="M22 34l8-14 4 8 6-12 6 12 4-8 8 14c-4-6-10-8-18-8s-14 2-18 8z" fill="#0a0716"/><ellipse cx="40" cy="44" rx="13" ry="14" fill="#e8c7a8"/><path d="M27 40c3-9 23-9 26 0-5-4-21-4-26 0z" fill="#0a0716"/><path d="M33 45l5 1M42 46l5-1" stroke="#1a1030" stroke-width="2.4" stroke-linecap="round"/><path d="M18 62c8 6 36 6 44 0l4 18H14z" fill="#d6203c"/><path d="M14 80l6-14 8 6z" fill="#a0132b"/></svg></div>
+    <div class="stats">
+      <div class="lv">Lv. <span id="lv">1</span></div>
+      <div class="bar xp"><i id="xpb"></i><span id="xpt"></span></div>
+      <div class="bar hp"><i id="hpb"></i><span id="hpt"></span></div>
+      <div class="bar en"><i id="enb"></i></div>
+      <div class="bar ult"><i id="ulb"></i></div>
+      <div class="res"><em><svg viewBox="0 0 20 20"><path d="M10 1l7 6-7 12L3 7z" fill="#ffc547"/><path d="M10 1l7 6H3z" fill="#ffe8a3"/></svg><span id="sh">0</span></em><em><svg viewBox="0 0 20 20"><path d="M10 2c-4 0-7 3-7 7 0 3 2 5 3 6v3h8v-3c1-1 3-3 3-6 0-4-3-7-7-7z" fill="#cfc6f5"/><circle cx="7.5" cy="9" r="1.8" fill="#120d2a"/><circle cx="12.5" cy="9" r="1.8" fill="#120d2a"/></svg><span id="kc">0</span></em></div>
+    </div>
+  </div>
+  <div id="top"><div id="clock"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span id="ck">00:00</span></div><div id="wave">→ Wave 1 ←</div></div>
+  <div id="tr"><div class="ec">Enemies: <span id="ec">0</span></div><canvas id="mm" width="160" height="160"></canvas><div id="gen">Generation 1</div></div>
+  <div id="combo"><b id="cn">x0</b><span>COMBO!</span></div>
+  <div id="abil"></div>
+  <div id="evo"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M12 3c0 10 16 10 16 17s-16 7-16 17" stroke="#ff4fd8"/><path d="M28 3c0 10-16 10-16 17s16 7 16 17" stroke="#7fd8ff"/><path d="M15 9h10M14 20h12M15 31h10" stroke="#e9d5ff" stroke-width="2"/></svg><div><h4 id="evoh">Evolution!</h4><p id="evop">Your swarm is learning...</p></div></div>
+  <div id="trait"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M12 3c0 10 16 10 16 17s-16 7-16 17" stroke="#ff4fd8"/><path d="M28 3c0 10-16 10-16 17s16 7 16 17" stroke="#b388ff"/></svg><div><h4>New Trait Unlocked!</h4><b id="trn"></b><p id="trd"></p></div></div>
+  <div id="banner"></div>
+  <div id="bossbar" class="hide"><div class="bn" id="bossn"></div><div class="bb"><i id="bossb"></i></div><div class="bp" id="bossp"></div></div>
+</div>
+<div id="upg"><h3>Choose an Upgrade</h3><div id="cards"></div></div>
+<div id="title" class="screen"><div class="box">
+  <h1>EVOLVE</h1><h2>THE LAST HUNTER</h2>
+  <p class="tag">You are the most dangerous fighter in the arena. The swarm learns every time you survive.</p>
+  <div class="sect">Choose your weapon</div><div class="wgrid" id="weap"></div>
+  <div class="sect">Armory · permanent upgrades</div><div class="mgrid" id="meta"></div><div class="bank" id="bank"></div>
+  <div class="sect">Controls</div>
+  <div class="ctrl">
+    <div><b>Arrows / WASD</b>Move</div><div><b>X (hold)</b>Attack · auto-aims</div><div><b>C (hold)</b>Charged spin</div><div><b>Z / Space</b>Dash · perfect dodge</div>
+    <div><b>Q</b>Shockwave</div><div><b>E</b>Requiem (ultimate)</div><div><b>B</b>Steering panel (sliders)</div><div><b>V</b>Show steering vectors</div>
+    <div><b>O</b>Drop an obstacle at the mouse</div><div><b>T</b>Auto-aim on / off</div><div><b>Also works</b>J K L · mouse</div><div><b>Esc / M</b>Pause / music</div>
+  </div>
+  <label class="toggle"><input type="checkbox" id="handctl"> Hand control with the webcam (ml5.js HandPose, optional)</label>
+  <button class="go" id="start">ENTER THE ARENA</button>
+  <p class="small">Shards from pods, elites and bosses are saved between runs · Boss every 5 waves</p>
+</div></div>
+<div id="over" class="screen hide"><div class="box">
+  <h1 style="font-size:clamp(48px,8vw,96px)">THE SWARM PREVAILS</h1>
+  <h2 id="ovsub">GENERATION 1 OUTLASTED YOU</h2>
+  <div class="sum" id="sum"></div><div class="bank" id="earn"></div>
+  <div class="btns"><button class="go" id="again">HUNT AGAIN</button><button class="alt" id="toArm">ARMORY</button></div>
+</div></div>
+
+<div id="pause" class="screen hide"><div class="box"><h1 style="font-size:96px">PAUSED</h1><div class="ctrl" id="pctrl" style="margin-top:20px"></div><div class="btns"><button class="go" id="resume">RESUME</button><button class="alt" id="mus">MUSIC: ON</button><button class="alt" id="quit">QUIT RUN</button></div></div></div>
+
+<!-- Bibliothèques : p5.js (rendu + vecteurs) et TensorFlow.js (neuro-évolution). ml5.js est chargé à la demande (contrôle à la main). -->
+<script src="lib/p5.min.js"></script>
+<script src="lib/tf.min.js"></script>
+<!-- Données et utilitaires -->
+<script src="js/config.js"></script>
+<script src="js/ui/Icons.js"></script>
+<script src="js/render/Glow.js"></script>
+<!-- Cœur : steering behaviors -->
+<script src="js/core/Behavior.js"></script>
+<script src="js/core/BehaviorManager.js"></script>
+<script src="js/core/Vehicle.js"></script>
+<script src="js/core/BehaviorLibrary.js"></script>
+<script src="js/core/SpatialHash.js"></script>
+<script src="js/core/Path.js"></script>
+<!-- Monde -->
+<script src="js/world/Obstacle.js"></script>
+<script src="js/world/Pod.js"></script>
+<script src="js/world/Hazard.js"></script>
+<script src="js/world/Arena.js"></script>
+<!-- Effets visuels (ce sont aussi des Vehicles) -->
+<script src="js/fx/Particle.js"></script>
+<script src="js/fx/FloatingText.js"></script>
+<script src="js/fx/Effect.js"></script>
+<script src="js/fx/Mote.js"></script>
+<!-- Entités -->
+<script src="js/entities/Projectile.js"></script>
+<script src="js/entities/PlayerBolt.js"></script>
+<script src="js/entities/Missile.js"></script>
+<script src="js/entities/EnemyBolt.js"></script>
+<script src="js/entities/Pickup.js"></script>
+<script src="js/entities/Drone.js"></script>
+<script src="js/entities/Player.js"></script>
+<script src="js/entities/Enemy.js"></script>
+<script src="js/entities/Swarmling.js"></script>
+<script src="js/entities/Hunter.js"></script>
+<script src="js/entities/Flanker.js"></script>
+<script src="js/entities/Spitter.js"></script>
+<script src="js/entities/Brute.js"></script>
+<script src="js/entities/Commander.js"></script>
+<script src="js/entities/Guard.js"></script>
+<script src="js/entities/Serpent.js"></script>
+<script src="js/entities/SerpentSegment.js"></script>
+<script src="js/entities/Mite.js"></script>
+<script src="js/entities/Sentinel.js"></script>
+<script src="js/entities/Mimic.js"></script>
+<script src="js/entities/EvolutionEngine.js"></script>
+<script src="js/entities/EngineFragment.js"></script>
+<!-- IA : algorithme génétique, adaptation, neuro-évolution -->
+<script src="js/ai/Genome.js"></script>
+<script src="js/ai/Evolution.js"></script>
+<script src="js/ai/Adaptation.js"></script>
+<script src="js/ai/NeuroBrain.js"></script>
+<script src="js/ai/NeuroEvolution.js"></script>
+<!-- Combat, vagues, son, jeu -->
+<script src="js/combat/Combat.js"></script>
+<script src="js/combat/Upgrades.js"></script>
+<script src="js/game/WaveManager.js"></script>
+<script src="js/game/AudioEngine.js"></script>
+<script src="js/game/Music.js"></script>
+<script src="js/game/SaveData.js"></script>
+<script src="js/game/Game.js"></script>
+<!-- Interface et entrées -->
+<script src="js/ui/Hud.js"></script>
+<script src="js/ui/Menu.js"></script>
+<script src="js/ui/DebugPanel.js"></script>
+<script src="js/input/Input.js"></script>
+<script src="js/input/HandControl.js"></script>
+<script src="sketch.js"></script>
+</body>
+</html>
