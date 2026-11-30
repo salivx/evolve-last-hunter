@@ -71,10 +71,10 @@ class Player extends Vehicle {
     const I = Input;
     let ma = Math.atan2(I.mouse.wy - this.pos.y, I.mouse.wx - this.pos.x);
     if (HandControl.active && HandControl.aim !== null) ma = HandControl.aim;
-    const kbAtk = I.keys.j || I.keys.k || I.keys.enter || I.keys.x || I.keys.c;
+    const kbAtk = I.keys.j || I.keys.k || I.keys.enter || I.keys.x || I.keys.c || (EasyControls.on && I.keys[' ']);
     if (I.autoAim) {
       let best = null, bs = 1e9;
-      const free = kbAtk || I.mouseIdle > 1.2;
+      const free = kbAtk || I.mouseIdle > 1.2 || EasyControls.on;
       for (const e of game.hash.query(this.pos.x, this.pos.y, 300)) {
         if (e.spawnT > 0) continue;
         const d = this.pos.dist(e.pos);
@@ -93,7 +93,7 @@ class Player extends Vehicle {
 
   handleActions(dir) {
     const I = Input, S = this.stats;
-    if ((I.pressed.has(' ') || I.pressed.has('l') || I.pressed.has('shift') || I.pressed.has('z')) && this.dashCd <= 0) {
+    if (EasyControls.dashPressed() && this.dashCd <= 0) {
       const d = dir.mag() > 0 ? dir.copy() : p5.Vector.fromAngle(this.aim);
       this.dashDir = d; this.dashT = 0.17 * Math.sqrt(S.dashMul);
       this.vel = p5.Vector.mult(d, 15.3 * Math.sqrt(S.dashMul));
@@ -109,7 +109,7 @@ class Player extends Vehicle {
       if (this.charge > 0.2) Combat.spin(Math.min(1, this.charge));
       this.charge = 0;
     }
-    const attack = I.pressed.has('lmb') || I.mouse.l || I.keys.j || I.keys.enter || I.keys.x || HandControl.pinch;
+    const attack = EasyControls.attack(this);
     if (attack && this.atkCd <= 0 && this.charge <= 0 && this.dashT <= 0) Combat.attack();
     if (I.pressed.has('q') || I.pressed.has('u')) {
       const cost = 30 * S.qCdMul;

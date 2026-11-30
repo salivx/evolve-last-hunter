@@ -10,7 +10,7 @@ class Hud {
 
   static buildAbilities() {
     const P = game.player;
-    const items = [[WEAPONS[P.weapon].icon, 'X / J', 'atk'], ['dash', 'Z / SPACE', 'dashCd'], ['spiral', 'C / K', 'charge'], ['wave', 'Q', 'qCd'], ['crown', 'E', 'ult']];
+    const items = EasyControls.abilityItems(P);
     $('abil').innerHTML = items.map(([ic, k, id]) => `<div class="slot"><div class="hex" style="--c1:${id === 'ult' ? '#ffb347' : id === 'qCd' ? '#5fe1ff' : '#8a6bff'}"><div class="in">${ICONS[ic]}<div class="cd" id="cd_${id}"></div><div class="t" id="t_${id}"></div></div></div><div class="key">${k}</div></div>`).join('');
   }
 

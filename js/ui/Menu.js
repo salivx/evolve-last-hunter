@@ -10,7 +10,7 @@ class Menu {
     $('resume').onclick = () => Menu.resume();
     $('mus').onclick = () => Menu.setMusic(!Music.on);
     $('pctrl').innerHTML = document.querySelector('#title .ctrl').innerHTML;
-    $('handctl').onchange = e => HandControl.toggle(e.target.checked);
+    $('handctl').onchange = e => HandControl.toggle(e.target.checked); EasyControls.init();
     Menu.render();
   }
 
