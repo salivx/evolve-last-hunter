@@ -3,6 +3,8 @@
 Ce fichier permet de passer d'un assistant IA à un autre (Claude, Codex, Gemini, Copilot) sans perdre le contexte.
 
 ## Dernière mise à jour
+- **2026-11-30 :** ajout du dossier `traces/` (captures et fichiers jouables des versions 1 et 2, bugs rencontrés), contrôles simples (EasyControls), README court.
+
 - **Date :** 2026-11-27
 - **Par :** Claude (Anthropic)
 - **Opération :** reconstruction complète du jeu au format du cours (p5.js, une classe par fichier, tout est un `Vehicle`, BehaviorManager, sliders), ajout des comportements manquants (wander, path following, evade, boundaries, suivi de leader, snake, formation, missiles), neuro-évolution TensorFlow.js, ml5 HandPose optionnel, documentation.
