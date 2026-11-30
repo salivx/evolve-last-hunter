@@ -1,6 +1,6 @@
 # EVOLVE: The Last Hunter
 Wiam Talbi Alami Idrissi & Salma Elfataoui – M2 MIAGE IA2
-Jouer : https://wiamtalbi2002-coder.github.io/evolve-last-hunter/ · Vidéo : (lien YouTube)
+Jouer : https://wiamtalbi2002-coder.github.io/evolve-last-hunter/ · Vidéo : https://youtu.be/nnOYNYfUyVU
 
 Un jeu d'action où on combat une nuée de créatures qui sont toutes des Vehicles. Entre les vagues, elles évoluent avec un algorithme génétique, et toutes les 5 vagues il y a un boss.
 Commandes : flèches pour bouger, Espace attaque, Z dash, X pouvoir.
